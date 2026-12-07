@@ -43,26 +43,10 @@
 			animation: rainbow 60s linear infinite;
 		}
 
-		.phi-layout {
-			width: 1410px;
-			margin: 30px auto 80px;
-			position: relative;
-		}
-		.phi-layout .content {
-			width: 1100px;
-			position: relative;
-			left: 0;
-			transform: none;
-			margin: 0;
-			top: 0;
-		}
-		.phi-layout .jianjie {
-			width: 1170px;
-		}
 		.local-note {
 			position: fixed;
+			top: 24px;
 			right: 24px;
-			top: 210px;
 			width: 260px;
 			background: rgba(25, 28, 38, 0.78);
 			border: 1px solid rgba(255,255,255,0.18);
@@ -81,7 +65,12 @@
 			padding: 0 12px;
 			color: #fff;
 			border-bottom: 1px solid rgba(255,255,255,0.12);
+			cursor: grab;
+			touch-action: none;
+			user-select: none;
+			-webkit-user-select: none;
 		}
+		.local-note.is-dragging .note-header { cursor: grabbing; }
 		.note-title {
 			font-size: 14px;
 			font-weight: bold;
@@ -120,27 +109,8 @@
 
 		@media (max-width: 768px) {
 			.time-display { display: none !important; }
-			.phi-layout {
-				width: 100%;
-				margin: 20px auto 50px;
-			}
-			.phi-layout .content {
-				width: 15rem;
-				margin: 0 auto;
-			}
-			.phi-layout .jianjie { width: 100%; }
-			.local-note {
-				position: relative;
-				right: auto;
-				top: auto;
-				width: 15rem;
-				margin: 20px auto 30px;
-			}
+			.local-note { width: min(260px, calc(100vw - 32px)); }
 			#localNote { height: 180px; }
-		}
-		@media (min-width: 769px) and (max-width: 1500px) {
-			.phi-layout { width: calc(100% - 310px); margin-left: 20px; }
-			.phi-layout .content { width: 1100px; }
 		}
 	</style>
 </head>
@@ -180,119 +150,117 @@
 
 	<!-- 内容start -->
 	<div class="body">
-		<div class="phi-layout">
-			<div class="content">
-				<div class="jianjie">
-					<div class="jj-list">
-						<div class="jj-list-tit">学习 · 生活</div>
-						<ul class="jj-list-con">
-							<li><a href="https://www.jdzjw.com/" class="link-3" target="_blank">建德之家</a></li>
-							<li><a href="https://www.zxlib.com/" class="link-3" target="_blank">在线图书馆</a></li>
-							<li><a href="https://www.bowuyuan.com.cn/" class="link-3" target="_blank">博物院</a></li>
-							<li><a href="https://xiaoshuitun.cn" class="link-3" target="_blank">小水豚</a></li>
-							<li><a href="https://www.molv.com.cn/" class="link-3" target="_blank">摩旅网</a></li>
-							<li><a href="https://www.jdrcw.com.cn/" class="link-3" target="_blank">仁才工作室</a></li>
-							<li><a href="https://newsspace.cn/" class="link-3" target="_blank">NewsSpace</a></li>
-							<li><a href="https://aiqicha.baidu.com/" class="link-3" target="_blank">爱企查</a></li>
-							<li><a href="https://etax.zhejiang.chinatax.gov.cn:8443/" class="link-3" target="_blank">浙江国税</a></li>
-						</ul>
-					</div>
+		<div class="content">
+			<div class="jianjie">
+				<div class="jj-list">
+					<div class="jj-list-tit">学习 · 生活</div>
+					<ul class="jj-list-con">
+						<li><a href="https://www.jdzjw.com/" class="link-3" target="_blank">建德之家</a></li>
+						<li><a href="https://www.zxlib.com/" class="link-3" target="_blank">在线图书馆</a></li>
+						<li><a href="https://www.bowuyuan.com.cn/" class="link-3" target="_blank">博物院</a></li>
+						<li><a href="https://xiaoshuitun.cn" class="link-3" target="_blank">小水豚</a></li>
+						<li><a href="https://www.molv.com.cn/" class="link-3" target="_blank">摩旅网</a></li>
+						<li><a href="https://www.jdrcw.com.cn/" class="link-3" target="_blank">仁才工作室</a></li>
+						<li><a href="https://newsspace.cn/" class="link-3" target="_blank">NewsSpace</a></li>
+						<li><a href="https://aiqicha.baidu.com/" class="link-3" target="_blank">爱企查</a></li>
+						<li><a href="https://etax.zhejiang.chinatax.gov.cn:8443/" class="link-3" target="_blank">浙江国税</a></li>
+					</ul>
+				</div>
 
-					<div class="jj-list">
-						<div class="jj-list-tit">常用 · 社区</div>
-						<ul class="jj-list-con">
-							<li><a href="https://mail.qq.com/" class="link-3" target="_blank">QQ邮箱</a></li>
-							<li><a href="https://qiye.163.com/" class="link-3" target="_blank">网易邮箱</a></li>
-							<li><a href="https://docs.qq.com/desktop/" class="link-3" target="_blank">腾讯文档</a></li>
-							<li><a href="https://github.com" class="link-3" target="_blank">Github</a></li>
-							<li><a href="https://www.youtube.com/" class="link-3" target="_blank">Youtube</a></li>
-							<li><a href="https://www.x.com/" class="link-3" target="_blank">X</a></li>
-							<li><a href="https://weibo.com/" class="link-3" target="_blank">微博</a></li>
-							<li><a href="http://www.tmsf.com/jdweb/" class="link-3" target="_blank">透明售房</a></li>
-							<li><a href="https://www.douban.com/" class="link-3" target="_blank">豆瓣</a></li>
-						</ul>
-					</div>
+				<div class="jj-list">
+					<div class="jj-list-tit">常用 · 社区</div>
+					<ul class="jj-list-con">
+						<li><a href="https://mail.qq.com/" class="link-3" target="_blank">QQ邮箱</a></li>
+						<li><a href="https://qiye.163.com/" class="link-3" target="_blank">网易邮箱</a></li>
+						<li><a href="https://docs.qq.com/desktop/" class="link-3" target="_blank">腾讯文档</a></li>
+						<li><a href="https://github.com" class="link-3" target="_blank">Github</a></li>
+						<li><a href="https://www.youtube.com/" class="link-3" target="_blank">Youtube</a></li>
+						<li><a href="https://www.x.com/" class="link-3" target="_blank">X</a></li>
+						<li><a href="https://weibo.com/" class="link-3" target="_blank">微博</a></li>
+						<li><a href="http://www.tmsf.com/jdweb/" class="link-3" target="_blank">透明售房</a></li>
+						<li><a href="https://www.douban.com/" class="link-3" target="_blank">豆瓣</a></li>
+					</ul>
+				</div>
 
-					<div class="jj-list">
-						<div class="jj-list-tit">发现 · 世界</div>
-						<ul class="jj-list-con">
-							<li><a href="https://www.voachinese.com/" class="link-3" target="_blank">VOA</a></li>
-							<li><a href="https://www.nasa.gov/" class="link-3" target="_blank">NASA</a></li>
-							<li><a href="https://www.zaobao.com/" class="link-3" target="_blank">联合早报</a></li>
-							<li><a href="https://chat.deepseek.com/" class="link-3" target="_blank">DeepSeek</a></li>
-							<li><a href="https://famelack.com/" class="link-3" target="_blank">famelack</a></li>
-							<li><a href="https://twittersaver.net" class="link-3" target="_blank">twittersaver</a></li>
-							<li><a href="https://edurank.com" class="link-3" target="_blank">EduRank</a></li>
-							<li><a href="http://www.iamtxt.com/" class="link-3" target="_blank">电子书</a></li>
-							<li><a href="/ai.html" class="link-3" target="_blank">Ai导航</a></li>
-						</ul>
-					</div>
+				<div class="jj-list">
+					<div class="jj-list-tit">发现 · 世界</div>
+					<ul class="jj-list-con">
+						<li><a href="https://www.voachinese.com/" class="link-3" target="_blank">VOA</a></li>
+						<li><a href="https://www.nasa.gov/" class="link-3" target="_blank">NASA</a></li>
+						<li><a href="https://www.zaobao.com/" class="link-3" target="_blank">联合早报</a></li>
+						<li><a href="https://chat.deepseek.com/" class="link-3" target="_blank">DeepSeek</a></li>
+						<li><a href="https://famelack.com/" class="link-3" target="_blank">famelack</a></li>
+						<li><a href="https://twittersaver.net" class="link-3" target="_blank">twittersaver</a></li>
+						<li><a href="https://edurank.com" class="link-3" target="_blank">EduRank</a></li>
+						<li><a href="http://www.iamtxt.com/" class="link-3" target="_blank">电子书</a></li>
+						<li><a href="/ai.html" class="link-3" target="_blank">Ai导航</a></li>
+					</ul>
+				</div>
 
-					<div class="jj-list">
-						<div class="jj-list-tit">影音 · 娱乐</div>
-						<ul class="jj-list-con">
-							<li><a href="https://www.iqiyi.com/" class="link-3" target="_blank">爱奇艺</a></li>
-							<li><a href="https://v.qq.com/" class="link-3" target="_blank">腾讯视频</a></li>
-							<li><a href="https://www.bilibili.com/" class="link-3" target="_blank">哔哩哔哩</a></li>
-							<li><a href="https://study.163.com/" class="link-3" target="_blank">网易云课堂</a></li>
-							<li><a href="https://www.doyoudo.com/" class="link-3" target="_blank">DoYouDo</a></li>
-							<li><a href="https://radio.garden" class="link-3" target="_blank">全球广播</a></li>
-							<li><a href="https://music.apple.com/cn" class="link-3" target="_blank">Apple music</a></li>
-							<li><a href="https://tv.cctv.com/live/cctv5" class="link-3" target="_blank">电视直播</a></li>
-							<li><a href="https://music.qq.com/" class="link-3" target="_blank">QQ音乐</a></li>
-							<li><a href="https://www.iconfont.cn/" class="link-3" target="_blank">阿里图库</a></li>
-							<li><a href="https://exif.tuchong.com/" class="link-3" target="_blank">图虫</a></li>
-							<li><a href="https://squoosh.app/" class="link-3" target="_blank">压缩图片</a></li>
-						</ul>
-					</div>
+				<div class="jj-list">
+					<div class="jj-list-tit">影音 · 娱乐</div>
+					<ul class="jj-list-con">
+						<li><a href="https://www.iqiyi.com/" class="link-3" target="_blank">爱奇艺</a></li>
+						<li><a href="https://v.qq.com/" class="link-3" target="_blank">腾讯视频</a></li>
+						<li><a href="https://www.bilibili.com/" class="link-3" target="_blank">哔哩哔哩</a></li>
+						<li><a href="https://study.163.com/" class="link-3" target="_blank">网易云课堂</a></li>
+						<li><a href="https://www.doyoudo.com/" class="link-3" target="_blank">DoYouDo</a></li>
+						<li><a href="https://radio.garden" class="link-3" target="_blank">全球广播</a></li>
+						<li><a href="https://music.apple.com/cn" class="link-3" target="_blank">Apple music</a></li>
+						<li><a href="https://tv.cctv.com/live/cctv5" class="link-3" target="_blank">电视直播</a></li>
+						<li><a href="https://music.qq.com/" class="link-3" target="_blank">QQ音乐</a></li>
+						<li><a href="https://www.iconfont.cn/" class="link-3" target="_blank">阿里图库</a></li>
+						<li><a href="https://exif.tuchong.com/" class="link-3" target="_blank">图虫</a></li>
+						<li><a href="https://squoosh.app/" class="link-3" target="_blank">压缩图片</a></li>
+					</ul>
+				</div>
 
-					<div class="jj-list">
-						<div class="jj-list-tit">创意 · 资源</div>
-						<ul class="jj-list-con">
-							<li><a href="https://map.baidu.com/" class="link-3" target="_blank">百度地图</a></li>
-							<li><a href="https://earth.google.com/" class="link-3" target="_blank">谷歌地球</a></li>
-							<li><a href="http://api.map.baidu.com/lbsapi/getpoint/" class="link-3" target="_blank">拾取坐标</a></li>
-							<li><a href="https://www.tianditu.gov.cn/" class="link-3" target="_blank">天地图</a></li>
-							<li><a href="https://www.fotor.com.cn/" class="link-3" target="_blank">懒设计</a></li>
-							<li><a href="https://www.toolnb.com" class="link-3" target="_blank">程序员工具</a></li>
-							<li><a href="https://zh.wikipedia.org/" class="link-3" target="_blank">维基百科</a></li>
-							<li><a href="https://zh.wikihow.com/" class="link-3" target="_blank">wikihow</a></li>
-							<li><a href="https://freecompress.com/zh-cn" class="link-3" target="_blank">压缩</a></li>
-							<li><a href="https://www.pexels.com/" class="link-3" target="_blank">Pexels</a></li>
-							<li><a href="https://ezgif.com/" class="link-3" target="_blank">EZGif</a></li>
-							<li><a href="https://www.haomall.cn/" class="link-3" target="_blank">haomall</a></li>
-						</ul>
-					</div>
+				<div class="jj-list">
+					<div class="jj-list-tit">创意 · 资源</div>
+					<ul class="jj-list-con">
+						<li><a href="https://map.baidu.com/" class="link-3" target="_blank">百度地图</a></li>
+						<li><a href="https://earth.google.com/" class="link-3" target="_blank">谷歌地球</a></li>
+						<li><a href="http://api.map.baidu.com/lbsapi/getpoint/" class="link-3" target="_blank">拾取坐标</a></li>
+						<li><a href="https://www.tianditu.gov.cn/" class="link-3" target="_blank">天地图</a></li>
+						<li><a href="https://www.fotor.com.cn/" class="link-3" target="_blank">懒设计</a></li>
+						<li><a href="https://www.toolnb.com" class="link-3" target="_blank">程序员工具</a></li>
+						<li><a href="https://zh.wikipedia.org/" class="link-3" target="_blank">维基百科</a></li>
+						<li><a href="https://zh.wikihow.com/" class="link-3" target="_blank">wikihow</a></li>
+						<li><a href="https://freecompress.com/zh-cn" class="link-3" target="_blank">压缩</a></li>
+						<li><a href="https://www.pexels.com/" class="link-3" target="_blank">Pexels</a></li>
+						<li><a href="https://ezgif.com/" class="link-3" target="_blank">EZGif</a></li>
+						<li><a href="https://www.haomall.cn/" class="link-3" target="_blank">haomall</a></li>
+					</ul>
+				</div>
 
-					<div class="jj-list">
-						<div class="jj-list-tit">工具 · 学习</div>
-						<ul class="jj-list-con">
-							<li><a href="/tools/revise/" class="link-3" target="_blank">排版助手</a></li>
-							<li><a href="https://bigjpg.com" class="link-3" target="_blank">图片放大</a></li>
-							<li><a href="https://convertio.co/zh/" class="link-3" target="_blank">图片转换</a></li>
-							<li><a href="https://imgse.com/" class="link-3" target="_blank">图床</a></li>
-							<li><a href="https://new.shuge.org/" class="link-3" target="_blank">书格</a></li>
-							<li><a href="https://cli.im/" class="link-3" target="_blank">草料二维码</a></li>
-							<li><a href="https://catocr.com/" class="link-3" target="_blank">文字识别</a></li>
-							<li><a href="https://tool.chinaz.com/" class="link-3" target="_blank">站长工具</a></li>
-							<li><a href="https://www.jdzjw.com/tools/hanzi/" class="link-3" target="_blank">在线字典</a></li>
-							<li><a href="http://www.funsi.com/" class="link-3" target="_blank">Fun肆</a></li>
-							<li><a href="https://gongyi.qq.com/" class="link-3" target="_blank">腾讯公益</a></li>
-							<li><a href="https://www.unicef.org/zh" class="link-3" target="_blank">联合国基金会</a></li>
-						</ul>
-					</div>
+				<div class="jj-list">
+					<div class="jj-list-tit">工具 · 学习</div>
+					<ul class="jj-list-con">
+						<li><a href="/tools/revise/" class="link-3" target="_blank">排版助手</a></li>
+						<li><a href="https://bigjpg.com" class="link-3" target="_blank">图片放大</a></li>
+						<li><a href="https://convertio.co/zh/" class="link-3" target="_blank">图片转换</a></li>
+						<li><a href="https://imgse.com/" class="link-3" target="_blank">图床</a></li>
+						<li><a href="https://new.shuge.org/" class="link-3" target="_blank">书格</a></li>
+						<li><a href="https://cli.im/" class="link-3" target="_blank">草料二维码</a></li>
+						<li><a href="https://catocr.com/" class="link-3" target="_blank">文字识别</a></li>
+						<li><a href="https://tool.chinaz.com/" class="link-3" target="_blank">站长工具</a></li>
+						<li><a href="https://www.jdzjw.com/tools/hanzi/" class="link-3" target="_blank">在线字典</a></li>
+						<li><a href="http://www.funsi.com/" class="link-3" target="_blank">Fun肆</a></li>
+						<li><a href="https://gongyi.qq.com/" class="link-3" target="_blank">腾讯公益</a></li>
+						<li><a href="https://www.unicef.org/zh" class="link-3" target="_blank">联合国基金会</a></li>
+					</ul>
 				</div>
 			</div>
-
-			<aside class="local-note" aria-label="本地便签">
-				<div class="note-header">
-					<span class="note-title">本地便签</span>
-					<span class="note-status" id="noteStatus">已保存</span>
-					<button type="button" class="note-clear" id="clearNote" title="清空便签" aria-label="清空便签">×</button>
-				</div>
-				<textarea id="localNote" placeholder="在这里记录临时想法、待办或常用信息……"></textarea>
-			</aside>
 		</div>
+
+		<aside class="local-note" id="localNotePanel" aria-label="本地便签">
+			<div class="note-header" id="noteDragHandle">
+				<span class="note-title">本地便签</span>
+				<span class="note-status" id="noteStatus">已保存</span>
+				<button type="button" class="note-clear" id="clearNote" title="清空便签" aria-label="清空便签">×</button>
+			</div>
+			<textarea id="localNote" placeholder="在这里记录临时想法、待办或常用信息……"></textarea>
+		</aside>
 	<!-- 内容end -->
 
 	<!-- 底部版权start -->
@@ -330,7 +298,10 @@
 
 	// 本地便签：仅保存在当前浏览器，不上传服务器
 	const noteKey = 'phi_local_note';
+	const notePositionKey = 'phi_local_note_position';
 	const localNote = document.getElementById('localNote');
+	const notePanel = document.getElementById('localNotePanel');
+	const noteDragHandle = document.getElementById('noteDragHandle');
 	const noteStatus = document.getElementById('noteStatus');
 	const clearNote = document.getElementById('clearNote');
 	let saveTimer = null;
@@ -365,6 +336,72 @@
 			}
 			localNote.focus();
 		}
+	});
+
+	// 拖动便签标题栏移动浮层，位置保存在当前浏览器
+	function clampNotePosition(left, top) {
+		const maxLeft = Math.max(0, window.innerWidth - notePanel.offsetWidth);
+		const maxTop = Math.max(0, window.innerHeight - notePanel.offsetHeight);
+		return {
+			left: Math.min(Math.max(0, left), maxLeft),
+			top: Math.min(Math.max(0, top), maxTop)
+		};
+	}
+
+	function setNotePosition(left, top) {
+		const position = clampNotePosition(left, top);
+		notePanel.style.left = `${position.left}px`;
+		notePanel.style.top = `${position.top}px`;
+		notePanel.style.right = 'auto';
+		return position;
+	}
+
+	try {
+		const savedPosition = JSON.parse(localStorage.getItem(notePositionKey));
+		if (savedPosition && Number.isFinite(savedPosition.left) && Number.isFinite(savedPosition.top)) {
+			setNotePosition(savedPosition.left, savedPosition.top);
+		}
+	} catch (error) {
+		// 使用右上角默认位置
+	}
+
+	let dragState = null;
+	noteDragHandle.addEventListener('pointerdown', function(event) {
+		if (event.target.closest('button')) return;
+		event.preventDefault();
+		const rect = notePanel.getBoundingClientRect();
+		const position = setNotePosition(rect.left, rect.top);
+		dragState = {
+			pointerId: event.pointerId,
+			offsetX: event.clientX - position.left,
+			offsetY: event.clientY - position.top
+		};
+		notePanel.classList.add('is-dragging');
+		noteDragHandle.setPointerCapture(event.pointerId);
+	});
+
+	noteDragHandle.addEventListener('pointermove', function(event) {
+		if (!dragState || event.pointerId !== dragState.pointerId) return;
+		setNotePosition(event.clientX - dragState.offsetX, event.clientY - dragState.offsetY);
+	});
+
+	function finishNoteDrag(event) {
+		if (!dragState || event.pointerId !== dragState.pointerId) return;
+		dragState = null;
+		notePanel.classList.remove('is-dragging');
+		try {
+			const rect = notePanel.getBoundingClientRect();
+			localStorage.setItem(notePositionKey, JSON.stringify({ left: rect.left, top: rect.top }));
+		} catch (error) {
+			// 拖动仍可用，只是不保存位置
+		}
+	}
+
+	noteDragHandle.addEventListener('pointerup', finishNoteDrag);
+	noteDragHandle.addEventListener('pointercancel', finishNoteDrag);
+	window.addEventListener('resize', function() {
+		const rect = notePanel.getBoundingClientRect();
+		if (notePanel.style.left) setNotePosition(rect.left, rect.top);
 	});
 	</script>
 </body>
