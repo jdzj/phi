@@ -92,6 +92,40 @@
 			height: 24px;
 		}
 		.note-clear:hover { color: #fff; }
+		.note-hide {
+			border: 0;
+			background: transparent;
+			color: rgba(255,255,255,0.75);
+			cursor: pointer;
+			font-size: 19px;
+			line-height: 1;
+			width: 24px;
+			height: 24px;
+			margin-right: 4px;
+		}
+		.note-hide:hover { color: #fff; }
+		.note-restore {
+			position: fixed;
+			top: 24px;
+			right: 24px;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			width: 38px;
+			height: 38px;
+			padding: 0;
+			border: 1px solid rgba(255,255,255,0.35);
+			border-radius: 10px;
+			background: rgba(25, 28, 38, 0.78);
+			color: #fff;
+			box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			cursor: pointer;
+			z-index: 20;
+		}
+		.note-restore:hover { background: rgba(25, 28, 38, 0.95); }
+		.note-restore svg { width: 18px; height: 18px; }
 		#localNote {
 			width: 100%;
 			height: 220px;
@@ -257,10 +291,16 @@
 			<div class="note-header" id="noteDragHandle">
 				<span class="note-title">本地便签</span>
 				<span class="note-status" id="noteStatus">已保存</span>
+				<button type="button" class="note-hide" id="hideNote" title="隐藏便签" aria-label="隐藏便签">−</button>
 				<button type="button" class="note-clear" id="clearNote" title="清空便签" aria-label="清空便签">×</button>
 			</div>
 			<textarea id="localNote" placeholder="在这里记录临时想法、待办或常用信息……"></textarea>
 		</aside>
+		<button type="button" class="note-restore" id="restoreNote" title="显示本地便签" aria-label="显示本地便签">
+			<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+				<path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.5L6 21V4.75Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+			</svg>
+		</button>
 	<!-- 内容end -->
 
 	<!-- 底部版权start -->
@@ -304,13 +344,38 @@
 	const noteDragHandle = document.getElementById('noteDragHandle');
 	const noteStatus = document.getElementById('noteStatus');
 	const clearNote = document.getElementById('clearNote');
+	const hideNote = document.getElementById('hideNote');
+	const restoreNote = document.getElementById('restoreNote');
+	const noteHiddenKey = 'phi_local_note_hidden';
 	let saveTimer = null;
 
 	try {
 		localNote.value = localStorage.getItem(noteKey) || '';
+		if (localStorage.getItem(noteHiddenKey) === 'true') {
+			notePanel.style.display = 'none';
+			restoreNote.style.display = 'flex';
+		}
 	} catch (error) {
 		noteStatus.textContent = '不可保存';
 	}
+
+	function setNoteHidden(hidden) {
+		notePanel.style.display = hidden ? 'none' : '';
+		restoreNote.style.display = hidden ? 'flex' : 'none';
+		try {
+			localStorage.setItem(noteHiddenKey, String(hidden));
+		} catch (error) {
+			noteStatus.textContent = '不可保存';
+		}
+	}
+
+	hideNote.addEventListener('click', function() {
+		setNoteHidden(true);
+	});
+
+	restoreNote.addEventListener('click', function() {
+		setNoteHidden(false);
+	});
 
 	localNote.addEventListener('input', function() {
 		noteStatus.textContent = '保存中';
