@@ -86,12 +86,11 @@
 			background: transparent;
 			color: rgba(255,255,255,0.75);
 			cursor: pointer;
-			font-size: 18px;
-			line-height: 1;
 			width: 24px;
 			height: 24px;
 		}
 		.note-clear:hover { color: #fff; }
+		.note-clear svg { width: 18px; height: 18px; }
 		.note-hide {
 			border: 0;
 			background: transparent;
@@ -291,8 +290,12 @@
 			<div class="note-header" id="noteDragHandle">
 				<span class="note-title">本地便签</span>
 				<span class="note-status" id="noteStatus">已保存</span>
+				<button type="button" class="note-clear" id="clearNote" title="清空便签" aria-label="清空便签">
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="m18.5 3.5-8.2 8.2m-2.1-1.1 5.6 5.6-5.7 5.7-5.6-5.6 5.7-5.7Zm-4.1 6.7 3.9 3.9m-2.2-5.6 3.9 3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</button>
 				<button type="button" class="note-hide" id="hideNote" title="隐藏便签" aria-label="隐藏便签">−</button>
-				<button type="button" class="note-clear" id="clearNote" title="清空便签" aria-label="清空便签">×</button>
 			</div>
 			<textarea id="localNote" placeholder="在这里记录临时想法、待办或常用信息……"></textarea>
 		</aside>
